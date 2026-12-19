@@ -53,10 +53,13 @@ export default async function callAPI(request: Request): Promise<Result> {
           message: 'Bad request'
         }
     }
-  } catch (error) {
+   } catch (error) {
+    const msg = (error instanceof Error && error.message.indexOf('Upstream HTTP ') === 0)
+      ? error.message
+      : 'Not found'
     return {
       success: false,
-      message: 'Not found'
+      message: msg
     }
   }
 }
