@@ -20,9 +20,11 @@ export default async function checkCache(request: Request): Promise<Response> {
   }
   let cache = caches.default
   let response = await cache.match(request.url)
-  if (!response) {
+   if (!response) {
     response = await serveResult(request)
-    await cache.put(request.url, response.clone())
+    if (response.status === 200) {
+      await cache.put(request.url, response.clone())
+    }
   }
   response = new Response(response.body, response)
   response.headers.set('X-Response-Time', timeNow() - now)
